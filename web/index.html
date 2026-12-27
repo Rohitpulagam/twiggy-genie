@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twiggy · Genie</title><link rel="stylesheet" href="/web/style.css">
+<header><strong><i>✦</i> twiggy <small>Genie</small></strong><span id="location">YOUR FOOD ASSISTANT</span><nav><button id="profile">Preferences</button><button id="logout">Sign out</button><button id="jumpCart">Cart <span id="miniCount">0</span></button></nav></header>
+<main>
+<div class="dock">
+<div class="tools"><form id="chat"><button type="button" id="mic" title="Voice input">Mic</button><input id="prompt" required maxlength="500" placeholder="Ask Genie…" aria-label="Message"><button class="hot">Send ↑</button></form><button id="browse">Browse menus</button></div>
+<div class="provider"><button type="button" id="checkGemini" title="Send one sample request to Gemini. Uses API quota.">Test Gemini</button><span id="modelStatus" role="status">Check the connection with one sample request.</span></div>
+<div id="progress" role="status"></div></div>
+<div class="workspace">
+<section>
+<div id="log" aria-live="polite"></div>
+<div class="hero"><div class="copy"><small>✦ &nbsp; YOUR FOOD ASSISTANT</small><h1>Good food.<br><em>Your way.</em></h1><p>Tell Genie your cravings, budget and dietary needs. Review every order before it’s placed.</p></div><img src="/web/bowl.svg" alt=""></div>
+<dialog id="catalog"><div class="row"><h2 id="catalogTitle">Nearby kitchens</h2><button id="closeCatalog">Close</button></div>
+<form id="filter" class="row"><input id="food" aria-label="Search dishes or restaurants" placeholder="Search dishes or restaurants"><button class="hot">Search</button></form>
+<p id="catalogInfo" role="status"></p><div id="listing"></div></dialog>
+<h3 class="quick">Quick picks</h3><div id="ideas"></div><div id="discovery">Preferences &nbsp; <span id="policy"></span></div><p class="note">Allergens reflect menu labels. Kitchen cross-contact is unknown.</p><div class="voice"><label><input type="checkbox" id="speak"> Read aloud</label><select id="language" aria-label="Speech language"><option value="en-IN">English</option><option value="hi-IN">हिन्दी</option></select><button id="silence">Stop audio</button></div>
+</section>
+<aside id="basket"><div class="panel"><h2>Your cart <span id="count"></span></h2><div id="items"></div><div class="empty"><svg width="84" height="75" viewBox="0 0 86 80" fill="none" stroke="#432968" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="43" cy="40" r="37" fill="#efe9ff" stroke="none"/><path d="M17 34h52l-6 28H23Z" fill="#dcfc89"/><path d="M29 34l10-16m18 16L47 18M33 44l1 9m9-9v9m10-9-1 9"/><path d="M13 23l4 4M68 18l-4 5"/></svg><b>Your cart is empty</b></div><p id="total"></p><progress id="meter" aria-label="Budget used" max="1" value="0"></progress><button id="preview" class="hot">Review order</button>
+<button id="backChat">↑ Back to chat</button></div><div class="panel"><h3>Order together</h3><button id="share">Invite friends</button><button id="stop">Revoke link</button><input readonly hidden id="link" aria-label="Invitation link">
+</div><div class="panel"><h3>Recent orders</h3><div id="orders"></div></div></aside>
+</div></main>
+<dialog id="account"><strong><i>✦</i> twiggy</strong><h2 id="heading">Welcome to Genie</h2>
+<form id="register">
+<div id="auth"><label>Email<input placeholder="you@example.com" id="email" type="email" required></label><label>Password<input placeholder="At least 8 characters" id="pass" type="password" required minlength="8" autocomplete="current-password"></label></div>
+<fieldset id="prefs">
+<div class="row"><label>City<select id="city"><option>Bengaluru<option>Chennai<option>Delhi<option>Hyderabad<option>Mumbai<option>Pune</select></label>
+<label>Diet<select id="diet"><option value="veg">Vegetarian<option value="nonveg">Non-veg<option value="eggetarian">Eggetarian<option value="jain">Jain</select></label></div>
+<label>Delivery address<input required id="address" placeholder="House, street, locality"></label>
+<details><summary>Exact coordinates (optional)</summary><div class="row"><label>Latitude<input id="lat" type="number" step="any" placeholder="Optional"></label><label>Longitude<input id="lng" type="number" step="any" placeholder="Optional"></label></div></details>
+<label>Budget in ₹<input id="budget" type="number" min="0" required value="500"></label>
+<p>Avoid these allergens</p><div id="allergies"></div></fieldset>
+<label id="resetLabel"><input type="checkbox" id="reset"> Clear extra chat restrictions when saving</label><p id="err" role="status"></p><button class="hot" id="submit">Create account</button> <button type="button" id="toggle">Log in instead</button>
+</form></dialog>
+<dialog id="guest"><h2>Join this cart</h2><p>Check allergens before adding. The host reviews and pays.</p><label>Your diet<select id="guestDiet"><option value="nonveg">Any</option><option value="veg">Vegetarian</option><option value="eggetarian">Eggetarian</option><option value="jain">Jain</option></select></label><label>Allergens, separated by commas<input id="guestAvoid" placeholder="e.g. milk, peanuts"></label><select aria-label="Choose a dish" id="options"></select><button class="hot" id="contribute">Add one</button><p id="notice"></p></dialog>
+<script src="/web/app.js"></script></html>
