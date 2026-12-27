@@ -21,3 +21,6 @@ follow_imports="silent"
 ignore_missing_imports=true
 [tool.coverage.run]
 source=["policies","agent","dialogue","planner","commerce","store","api"]
+
+[tool.vercel]
+entrypoint = "api.index:app"
